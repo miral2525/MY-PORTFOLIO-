@@ -414,6 +414,9 @@ function paint(t){cx.clearRect(0,0,W,H);const L=130;
 const netRO=new ResizeObserver(size);netRO.observe(cv);
 if(!reduce){const loop=t=>{if(vis)paint(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
+/* outside links open in a new tab */
+document.querySelectorAll('a[href^="http"]').forEach(x=>{x.target="_blank";x.rel="noopener"});
+
 /* copy email */
 const copy=document.getElementById("copy");
 copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("padmanimiral@gmail.com");copy.textContent="Copied ✓"}catch(e){copy.textContent="Select the address above"}setTimeout(()=>copy.textContent="Copy email",2200)});
